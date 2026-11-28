@@ -7541,7 +7541,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-11-28T16:37:13"
+    },
+    {
+      "data": "28/11/2026",
+      "hora": "17:06",
+      "of": "263713",
+      "chave": "263713§0,530 X 1,360§TOLECAIXAS",
+      "ofCentral": "1406",
+      "oc": "251126",
+      "cliente": "TOLECAIXAS",
+      "papelao": "PW40B",
+      "medida": "0,530 X 1,360",
+      "qtdePedido": "1140",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 1165,
+      "gramatura": "",
+      "peso": 306.5,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-11-28T17:06:04"
     }
   ],
-  "atualizadoEm": "2026-11-28T17:05:07"
+  "atualizadoEm": "2026-11-28T17:06:09"
 }
