@@ -7563,7 +7563,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-11-28T17:06:04"
+    },
+    {
+      "data": "28/11/2026",
+      "hora": "17:14",
+      "of": "263691",
+      "chave": "263691§0,360 X 0,720§DR EMBALAGENS",
+      "ofCentral": "1400",
+      "oc": "231126",
+      "cliente": "DR EMBALAGENS",
+      "papelao": "PW40B",
+      "medida": "0,360 X 0,720",
+      "qtdePedido": "1500",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 1825,
+      "gramatura": "",
+      "peso": 172.66,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-11-28T17:14:21"
     }
   ],
-  "atualizadoEm": "2026-11-28T17:10:07"
+  "atualizadoEm": "2026-11-28T17:14:24"
 }
