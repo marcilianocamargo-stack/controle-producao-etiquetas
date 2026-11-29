@@ -8179,7 +8179,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-11-28T19:54:56"
+    },
+    {
+      "data": "28/11/2026",
+      "hora": "21:11",
+      "of": "263803",
+      "chave": "263803§0,610 X 0,610§SÃO MIGUEL",
+      "ofCentral": "1421",
+      "oc": "1460",
+      "cliente": "SÃO MIGUEL",
+      "papelao": "P45B",
+      "medida": "0,610 X 0,610",
+      "qtdePedido": "1000",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 1335,
+      "gramatura": "",
+      "peso": 181.32,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-11-28T21:11:22"
     }
   ],
-  "atualizadoEm": "2026-11-28T21:10:07"
+  "atualizadoEm": "2026-11-28T21:11:27"
 }
