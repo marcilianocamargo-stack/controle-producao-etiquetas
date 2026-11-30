@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prime-producao-etiquetas-v23';
+const CACHE_NAME = 'prime-producao-etiquetas-v24';
 
 const FILES_TO_CACHE = [
   './index.html',
