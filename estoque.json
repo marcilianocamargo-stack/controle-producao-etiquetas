@@ -7915,7 +7915,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-11-30T10:02:00"
+    },
+    {
+      "data": "30/11/2026",
+      "hora": "10:15",
+      "of": "263805",
+      "chave": "263805§0,358 X 0,995§RENOVAPEL",
+      "ofCentral": "1420",
+      "oc": "20",
+      "cliente": "RENOVAPEL",
+      "papelao": "P45B",
+      "medida": "0,358 X 0,995",
+      "qtdePedido": "1500",
+      "referencia": "94x170x94",
+      "numPalete": "02",
+      "chapas": 380,
+      "gramatura": "",
+      "peso": 49.41,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-11-30T10:15:06"
     }
   ],
-  "atualizadoEm": "2026-11-30T10:10:07"
+  "atualizadoEm": "2026-11-30T10:15:10"
 }
