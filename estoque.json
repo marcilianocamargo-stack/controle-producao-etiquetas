@@ -6089,7 +6089,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-11-30T11:48:39"
+    },
+    {
+      "data": "30/11/2026",
+      "hora": "14:16",
+      "of": "263604",
+      "chave": "263604§0,714 X 1,609§HARMONY EMBALAGENS",
+      "ofCentral": "1391",
+      "oc": "171126",
+      "cliente": "HARMONY EMBALAGENS",
+      "papelao": "P70C",
+      "medida": "0,714 X 1,609",
+      "qtdePedido": "1000",
+      "referencia": "153x408x153",
+      "numPalete": "01",
+      "chapas": 500,
+      "gramatura": "",
+      "peso": 269.97,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-11-30T14:16:34"
     }
   ],
-  "atualizadoEm": "2026-11-30T14:15:07"
+  "atualizadoEm": "2026-11-30T14:16:40"
 }
