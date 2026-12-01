@@ -5495,7 +5495,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-01T18:17:02"
+    },
+    {
+      "data": "01/12/2026",
+      "hora": "18:25",
+      "of": "263719",
+      "chave": "263719§0,509 X 1,700§FORBOX",
+      "ofCentral": "1407",
+      "oc": "131126",
+      "cliente": "FORBOX",
+      "papelao": "P55D",
+      "medida": "0,509 X 1,700",
+      "qtdePedido": "700",
+      "referencia": "133x243x133",
+      "numPalete": "02",
+      "chapas": 375,
+      "gramatura": "",
+      "peso": 184.31,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-01T18:25:26"
     }
   ],
-  "atualizadoEm": "2026-12-01T18:25:07"
+  "atualizadoEm": "2026-12-01T18:25:29"
 }
