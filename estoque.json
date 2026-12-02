@@ -6177,7 +6177,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-02T08:38:44"
+    },
+    {
+      "data": "02/12/2026",
+      "hora": "09:23",
+      "of": "263809",
+      "chave": "263809§0,642 X 2,200§ABAPEL EMBALAGENS",
+      "ofCentral": "1423",
+      "oc": "8457",
+      "cliente": "ABAPEL EMBALAGENS",
+      "papelao": "P50D",
+      "medida": "0,642 X 2,200",
+      "qtdePedido": "385",
+      "referencia": "176x290x176",
+      "numPalete": "01",
+      "chapas": 390,
+      "gramatura": "",
+      "peso": 296.35,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-02T09:23:59"
     }
   ],
-  "atualizadoEm": "2026-12-02T09:20:08"
+  "atualizadoEm": "2026-12-02T09:24:02"
 }
