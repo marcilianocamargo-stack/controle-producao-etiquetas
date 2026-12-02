@@ -6067,7 +6067,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-02T01:06:20"
+    },
+    {
+      "data": "02/12/2026",
+      "hora": "01:16",
+      "of": "263741",
+      "chave": "263741§0,660 X 2,050§IPE EMBALAGENS",
+      "ofCentral": "1411",
+      "oc": "1986",
+      "cliente": "IPE EMBALAGENS",
+      "papelao": "P25B",
+      "medida": "0,660 X 2,050",
+      "qtdePedido": "300",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 305,
+      "gramatura": "",
+      "peso": 132.05,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-02T01:16:18"
     }
   ],
-  "atualizadoEm": "2026-12-02T01:15:07"
+  "atualizadoEm": "2026-12-02T01:16:22"
 }
