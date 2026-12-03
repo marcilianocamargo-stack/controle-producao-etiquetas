@@ -4,10 +4,10 @@
   "chapasHoje": 14398,
   "paletes": 23,
   "turnoDiaFechado": {
-    "data": "02/12/2026",
-    "peso": 5454.25,
-    "chapas": 11330,
-    "paletes": 36
+    "data": "03/12/2026",
+    "peso": 5309.05,
+    "chapas": 14398,
+    "paletes": 23
   },
   "turnoNoiteFechado": {
     "data": "02/12/2026",
@@ -16,11 +16,11 @@
     "paletes": 12
   },
   "turnoAtual": {
-    "tipo": "dia",
+    "tipo": "noite",
     "data": "03/12/2026",
-    "peso": 5309.05,
-    "chapas": 14398,
-    "paletes": 23
+    "peso": 0.0,
+    "chapas": 0,
+    "paletes": 0
   },
-  "atualizadoEm": "2026-12-03T17:55:04"
+  "atualizadoEm": "2026-12-03T18:00:04"
 }
