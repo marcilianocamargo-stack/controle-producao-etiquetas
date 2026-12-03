@@ -5869,7 +5869,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-03T11:07:14"
+    },
+    {
+      "data": "03/12/2026",
+      "hora": "11:29",
+      "of": "263927",
+      "chave": "263927§0,957 X 2,562§RM EMBALAGENS",
+      "ofCentral": "1437",
+      "oc": "45",
+      "cliente": "RM EMBALAGENS",
+      "papelao": "P25B",
+      "medida": "0,957 X 2,562",
+      "qtdePedido": "430",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 215,
+      "gramatura": "",
+      "peso": 168.69,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-03T11:29:13"
     }
   ],
-  "atualizadoEm": "2026-12-03T11:25:07"
+  "atualizadoEm": "2026-12-03T11:29:16"
 }
