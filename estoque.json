@@ -4043,7 +4043,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-04T00:37:35"
+    },
+    {
+      "data": "04/12/2026",
+      "hora": "00:38",
+      "of": "263931",
+      "chave": "263931§0,871 X 1,230§RM EMBALAGENS",
+      "ofCentral": "1437",
+      "oc": "45",
+      "cliente": "RM EMBALAGENS",
+      "papelao": "P50D",
+      "medida": "0,871 X 1,230",
+      "qtdePedido": "600",
+      "referencia": "53x765x53",
+      "numPalete": "01",
+      "chapas": 175,
+      "gramatura": "",
+      "peso": 100.87,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-04T00:38:18"
     }
   ],
-  "atualizadoEm": "2026-12-04T00:37:38"
+  "atualizadoEm": "2026-12-04T00:38:20"
 }
