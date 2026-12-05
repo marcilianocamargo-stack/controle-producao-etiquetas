@@ -5253,7 +5253,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-04T21:37:49"
+    },
+    {
+      "data": "04/12/2026",
+      "hora": "22:54",
+      "of": "263954",
+      "chave": "263954§0,468 X 1,530§CARPEL",
+      "ofCentral": "1438",
+      "oc": "8",
+      "cliente": "CARPEL",
+      "papelao": "P50D",
+      "medida": "0,468 X 1,530",
+      "qtdePedido": "500",
+      "referencia": "159x150x159",
+      "numPalete": "01",
+      "chapas": 545,
+      "gramatura": "",
+      "peso": 209.95,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-04T22:54:20"
     }
   ],
-  "atualizadoEm": "2026-12-04T22:50:07"
+  "atualizadoEm": "2026-12-04T22:54:22"
 }
