@@ -747,7 +747,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-07T14:28:40"
+    },
+    {
+      "data": "07/12/2026",
+      "hora": "14:45",
+      "of": "263725",
+      "chave": "263725§1,567 X 1,166§IPE EMBALAGENS",
+      "ofCentral": "1411",
+      "oc": "1974",
+      "cliente": "IPE EMBALAGENS",
+      "papelao": "P55D",
+      "medida": "1,567 X 1,166",
+      "qtdePedido": "550",
+      "referencia": "375x84x649x84x375",
+      "numPalete": "02",
+      "chapas": 96,
+      "gramatura": "",
+      "peso": 99.63,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-07T14:45:34"
     }
   ],
-  "atualizadoEm": "2026-12-07T14:45:08"
+  "atualizadoEm": "2026-12-07T14:45:37"
 }
