@@ -1,8 +1,8 @@
 {
   "data": "08/12/2026",
-  "pesoHoje": 8955.93,
-  "chapasHoje": 37415,
-  "paletes": 62,
+  "pesoHoje": 9097.61,
+  "chapasHoje": 37565,
+  "paletes": 63,
   "turnoDiaFechado": {
     "data": "08/12/2026",
     "peso": 7613.52,
@@ -18,9 +18,9 @@
   "turnoAtual": {
     "tipo": "noite",
     "data": "08/12/2026",
-    "peso": 1342.41,
-    "chapas": 6890,
-    "paletes": 8
+    "peso": 1484.09,
+    "chapas": 7040,
+    "paletes": 9
   },
-  "atualizadoEm": "2026-12-08T20:00:05"
+  "atualizadoEm": "2026-12-08T20:01:53"
 }
