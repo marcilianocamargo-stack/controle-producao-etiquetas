@@ -1825,7 +1825,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-08T09:44:08"
+    },
+    {
+      "data": "08/12/2026",
+      "hora": "09:57",
+      "of": "263770",
+      "chave": "263770§0,496 X 0,911§HARMONY EMBALAGENS",
+      "ofCentral": "1418",
+      "oc": "261126",
+      "cliente": "HARMONY EMBALAGENS",
+      "papelao": "P25B",
+      "medida": "0,496 X 0,911",
+      "qtdePedido": "5000",
+      "referencia": "x",
+      "numPalete": "02",
+      "chapas": 760,
+      "gramatura": "",
+      "peso": 109.89,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-08T09:57:50"
     }
   ],
-  "atualizadoEm": "2026-12-08T09:55:07"
+  "atualizadoEm": "2026-12-08T09:57:52"
 }
