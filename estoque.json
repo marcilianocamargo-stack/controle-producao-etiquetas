@@ -3607,7 +3607,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-09T10:00:36"
+    },
+    {
+      "data": "09/12/2026",
+      "hora": "10:04",
+      "of": "263985",
+      "chave": "263985§0,445 X 0,980§FAVINCO EMBALAGENS",
+      "ofCentral": "1444",
+      "oc": "217",
+      "cliente": "FAVINCO EMBALAGENS",
+      "papelao": "P50D",
+      "medida": "0,445 X 0,980",
+      "qtdePedido": "2000",
+      "referencia": "105x235x105",
+      "numPalete": "04",
+      "chapas": 395,
+      "gramatura": "",
+      "peso": 92.68,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-09T10:04:51"
     }
   ],
-  "atualizadoEm": "2026-12-09T10:00:39"
+  "atualizadoEm": "2026-12-09T10:04:54"
 }
