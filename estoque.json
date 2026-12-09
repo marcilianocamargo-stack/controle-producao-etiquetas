@@ -4003,7 +4003,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-09T18:34:35"
+    },
+    {
+      "data": "09/12/2026",
+      "hora": "19:58",
+      "of": "264034",
+      "chave": "264034§1,205 X 1,276§HARMONY EMBALAGENS",
+      "ofCentral": "1464",
+      "oc": "021226",
+      "cliente": "HARMONY EMBALAGENS",
+      "papelao": "P70D",
+      "medida": "1,205 X 1,276",
+      "qtdePedido": "1000",
+      "referencia": "227x751x227",
+      "numPalete": "01",
+      "chapas": 250,
+      "gramatura": "",
+      "peso": 242.94,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-09T20:01:07"
     }
   ],
-  "atualizadoEm": "2026-12-09T20:00:07"
+  "atualizadoEm": "2026-12-09T20:01:12"
 }
