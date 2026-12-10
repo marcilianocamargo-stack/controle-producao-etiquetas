@@ -4883,7 +4883,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-10T11:42:05"
+    },
+    {
+      "data": "10/12/2026",
+      "hora": "11:45",
+      "of": "264043",
+      "chave": "264043§0,698 X 2,155§SEPAC",
+      "ofCentral": "1466",
+      "oc": "698",
+      "cliente": "SEPAC",
+      "papelao": "P45B",
+      "medida": "0,698 X 2,155",
+      "qtdePedido": "100",
+      "referencia": "231x236x231",
+      "numPalete": "01",
+      "chapas": 140,
+      "gramatura": "",
+      "peso": 76.86,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-10T11:45:40"
     }
   ],
-  "atualizadoEm": "2026-12-10T11:45:07"
+  "atualizadoEm": "2026-12-10T11:45:44"
 }
