@@ -5059,7 +5059,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-10T09:44:07"
+    },
+    {
+      "data": "10/12/2026",
+      "hora": "10:05",
+      "of": "263912",
+      "chave": "263912§0,770 X 0,940§SÃO MIGUEL",
+      "ofCentral": "1436",
+      "oc": "410",
+      "cliente": "SÃO MIGUEL",
+      "papelao": "P40B",
+      "medida": "0,770 X 0,940",
+      "qtdePedido": "2000",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 760,
+      "gramatura": "",
+      "peso": 195.28,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-10T10:06:00"
     }
   ],
-  "atualizadoEm": "2026-12-10T10:05:07"
+  "atualizadoEm": "2026-12-10T10:06:07"
 }
