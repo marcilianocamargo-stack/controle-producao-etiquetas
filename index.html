@@ -144,6 +144,13 @@ input.big{font-size:22px;font-weight:700;text-align:center;color:var(--ok)}
 .status-auto.info{background:rgba(26,86,160,.12);color:var(--accent2);border:1px solid rgba(26,86,160,.35)}
 .status-auto.ok{background:rgba(46,125,50,.12);color:var(--ok);border:1px solid rgba(46,125,50,.3)}
 .status-auto.err{background:rgba(198,40,40,.12);color:var(--danger);border:1px solid rgba(198,40,40,.3)}
+/* Aviso de número de palete já usado (um número = um palete por OP) */
+.modal-fundo{position:fixed;inset:0;background:rgba(10,30,60,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10000}
+.modal-caixa{background:#fff;border-radius:12px;padding:18px;max-width:440px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.modal-titulo{font-weight:900;color:var(--danger);font-size:17px;margin-bottom:10px;line-height:1.3}
+.modal-texto{font-size:14px;line-height:1.5;margin-bottom:14px;color:var(--text)}
+.modal-caixa .btn{display:block}
+.btn-danger{background:var(--danger);color:#fff}
 
 /* OFs DO PEDIDO — chips coloridos (mesmo sistema de cores do Romaneio:
    verde = falta bastante · amarelo = últimos 10% · azul = bateu exato · vermelho = ultrapassou) */
@@ -258,6 +265,7 @@ input.big{font-size:22px;font-weight:700;text-align:center;color:var(--ok)}
           <input class="big" type="number" id="qtdePalete" min="1" placeholder="ex: 625">
         </div>
       </div>
+      <div id="infoPaletes" class="status-auto info" style="display:none;margin-bottom:10px"></div>
       <div class="grid3" style="margin-bottom:10px">
         <div>
           <label class="lbl">Gramatura <span class="opt">(opcional)</span></label>
@@ -309,6 +317,17 @@ input.big{font-size:22px;font-weight:700;text-align:center;color:var(--ok)}
     <button class="btn btn-ok" id="btnRegistrar" onclick="registrarPalete(false)">✔ Registrar Palete</button>
     <button class="btn btn-primary" id="btnRegistrarImprimir" onclick="registrarPalete(true)">🖨 Registrar + Imprimir Etiqueta</button>
     <div id="msgResult" class="msg"></div>
+
+    <!-- Número de palete já usado nesta OP (em qualquer aparelho/turno) -->
+    <div class="modal-fundo" id="modalPalete">
+      <div class="modal-caixa">
+        <div class="modal-titulo" id="modalPaleteTitulo"></div>
+        <div class="modal-texto" id="modalPaleteTexto"></div>
+        <button class="btn btn-danger" id="modalPaleteSubst" onclick="modalPaleteSubstituir()"></button>
+        <button class="btn btn-primary" id="modalPaleteProx" onclick="modalPaleteProximo()"></button>
+        <button class="btn-voltar" onclick="fecharModalPalete()">Voltar e corrigir o número</button>
+      </div>
+    </div>
     <!-- Fica à vista enquanto houver palete que ainda não chegou no servidor.
          Antes disso o operador não tinha como saber que algo ficou pra trás. -->
     <div class="aviso-pend"></div>
@@ -717,6 +736,9 @@ function popularOrdens(lista, aba){
   atualizarPreview();
   sugerirProximoPalete();
   atualizarOfsPedido();
+  // Já traz do servidor os paletes de todas as OPs do pedido (vale também
+  // sem internet depois: fica guardado no aparelho).
+  atualizarPaletesServidor(ordens.map(o=>o.of), 30000);
 }
 
 // Avisa o operador quando a planilha tem números de OP repetidos —
@@ -748,10 +770,9 @@ function atualizarOfsPedido(){
   const wrap=document.getElementById('ofsPedidoWrap');
   if(!ordens||!ordens.length){card.style.display='none';return;}
   card.style.display='block';
-  const regs=getRegistros();
   const ofSel=document.getElementById('selOf').value;
   wrap.innerHTML=ordens.map(o=>{
-    const total=regs.filter(r=>regBateOrdem(r,o)).reduce((s,r)=>s+Number(r.chapas),0);
+    const total=paletesConhecidos(o).reduce((s,r)=>s+Number(r.chapas||0),0);
     const pedido=parseInt(o.qtdePedido)||0;
     const st=statusPedido(total,pedido)||'verde';
     const sel=ofSel===String(o._i)?' selecionado':'';
@@ -842,9 +863,11 @@ function atualizarPreview(){
   if(o.papelao)    html+='<div><span>Papel: </span><strong>'+esc(o.papelao)+'</strong></div>';
   if(o.qtdePedido) html+='<div><span>Qtde pedido: </span><strong>'+esc(o.qtdePedido)+' chapas</strong></div>';
   if(o.medida)     html+='<div><span>Medida: </span><strong>'+esc(o.medida)+'</strong></div>';
-  const regs = getRegistros();
-  const paletes = regs.filter(r=>regBateOrdem(r,o));
-  const total = paletes.reduce((s,r)=>s+Number(r.chapas),0);
+  // Produzido = paletes desta OP em TODOS os aparelhos/turnos (servidor) +
+  // os deste aparelho -- antes só contava este celular, e o turno seguinte
+  // via "0 de 550" numa OP que já estava pronta.
+  const paletes = paletesConhecidos(o);
+  const total = paletes.reduce((s,r)=>s+Number(r.chapas||0),0);
   const pedido = parseInt(o.qtdePedido) || 0;
   if(pedido > 0) {
     const pct = Math.min(100, Math.round(total/pedido*100));
@@ -855,14 +878,230 @@ function atualizarPreview(){
   prev.innerHTML=html; prev.style.display=html?'block':'none';
 }
 
-function sugerirProximoPalete(){
-  const i=document.getElementById('selOf').value; if(i==='') return;
-  const o=ordens[i]; if(!o) return;
-  const regs=getRegistros().filter(r=>regBateOrdem(r,o));
-  const nums=regs.map(r=>parseInt(r.numPalete)||0);
-  const proximo=nums.length?Math.max(...nums)+1:1;
-  document.getElementById('numPalete').value=proximo;
+// ── NUMERAÇÃO DOS PALETES PELO SERVIDOR ─────────────────────────
+// Um número = um palete por OP + OC + medida, em QUALQUER aparelho e turno.
+// Antes a numeração e o aviso de repetido olhavam só o que estava salvo neste
+// celular: o turno da noite (outro aparelho, ou depois do "Limpar dia")
+// recomeçava do 01 e o mesmo palete ficava duas vezes no estoque (IPE, OPs
+// 263725/263727, 07/12/2026). Agora o app pergunta ao servidor quais números
+// já existem, continua a sequência e, se o operador digitar um número já usado,
+// avisa: o novo SUBSTITUI o anterior (o servidor manda o anterior pra lixeira).
+const PALETES_API_URL = 'https://n8n.mcamargo.uk/onduladeira/paletes';
+const PAL_CACHE_KEY = 'paletes_servidor_v1';
+// Marca dos registros feitos com esta regra: o servidor só substitui pelo
+// número quando vem dela (app antigo aberto em algum celular segue a regra velha).
+const REGRA_PALETE = 2;
+let palCache = lerPalCache();          // {op: {em: ms, paletes: [...]}} -- guardado no aparelho pra valer sem internet
+let palStatus = {ok: null, em: 0};     // resultado da última consulta
+const palBuscando = new Set();
+let numPaleteManual = false;           // operador digitou o número (não trocar sozinho)
+
+function lerPalCache(){ try{ return JSON.parse(localStorage.getItem(PAL_CACHE_KEY)||'{}')||{}; }catch{ return {}; } }
+function gravarPalCache(){
+  const limite = Date.now() - 4*24*3600*1000;
+  for(const k in palCache) if(!palCache[k] || (palCache[k].em||0) < limite) delete palCache[k];
+  try{ localStorage.setItem(PAL_CACHE_KEY, JSON.stringify(palCache)); }catch{}
 }
+function ordemSelecionada(){
+  const i=document.getElementById('selOf').value;
+  return i==='' ? null : (ordens[i] || null);
+}
+function numChave(n){ const s=String(n==null?'':n).trim(); return /^\d+$/.test(s) ? String(parseInt(s,10)) : s.toUpperCase(); }
+function numFmt2(n){ const s=numChave(n); return /^\d+$/.test(s) ? s.padStart(2,'0') : s; }
+function medidaChave(m){
+  const ns=String(m||'').match(/\d+[.,]?\d*/g);
+  if(!ns || ns.length<2) return '';
+  return ns.slice(0,2).map(n=>{ let v=parseFloat(n.replace(',','.')); if(v<100) v*=1000; return Math.round(v); }).join('x');
+}
+function mesmaMedida(a,b){ const x=medidaChave(a), y=medidaChave(b); return !x || !y || x===y; }
+function quandoMs(p){
+  const [d,m,y]=String(p.data||'').split('/').map(Number);
+  const [hh,mi]=String(p.hora||'0:0').split(':').map(Number);
+  return new Date(y||2000,(m||1)-1,d||1,hh||0,mi||0).getTime();
+}
+function mesmoPaleteReg(a,b){
+  return String(a.of)===String(b.of) && String(a.oc||'')===String(b.oc||'') && mesmaMedida(a.medida,b.medida)
+      && numChave(a.numPalete)===numChave(b.numPalete);
+}
+function mesmoRegistroReg(a,b){
+  return mesmoPaleteReg(a,b) && a.data===b.data && a.hora===b.hora && String(a.chapas)===String(b.chapas);
+}
+
+// Paletes que já existem para esta linha da programação: os do servidor (todos
+// os aparelhos/turnos) + os deste aparelho que talvez ainda não tenham chegado
+// lá. Um por número (vale o mais recente, igual ao servidor).
+function paletesConhecidos(o){
+  const todos=[];
+  const c=palCache[o.of];
+  if(c && Array.isArray(c.paletes)){
+    c.paletes.filter(p=>String(p.oc||'')===String(o.oc||'') && mesmaMedida(p.medida,o.medida))
+      .forEach(p=>todos.push({...p, origem:'servidor'}));
+  }
+  getRegistros().filter(r=>regBateOrdem(r,o)).forEach(r=>todos.push({
+    numPalete:r.numPalete, chapas:r.chapas, data:r.data, hora:r.hora, resultado:r.resultado, expedido:false, origem:'aparelho'
+  }));
+  const porNum={};
+  todos.forEach(p=>{
+    const k=numChave(p.numPalete); if(!k) return;
+    const atual=porNum[k];
+    const exp=!!((atual && atual.expedido) || p.expedido);
+    if(!atual || quandoMs(p)>=quandoMs(atual)) porNum[k]={...p};
+    porNum[k].expedido=exp;
+  });
+  return Object.values(porNum).sort((a,b)=>(parseInt(numChave(a.numPalete))||0)-(parseInt(numChave(b.numPalete))||0));
+}
+function proximoLivre(o){
+  const nums=paletesConhecidos(o).map(p=>parseInt(numChave(p.numPalete))||0);
+  return nums.length ? Math.max(...nums)+1 : 1;
+}
+function descPalete(p){
+  const t=turnoEDataRegistro(p).turno;
+  return Number(p.chapas||0).toLocaleString('pt-BR')+' chapas, '+String(p.data||'').slice(0,5)+' às '+(p.hora||'')+', turno '+t
+       + (p.origem==='aparelho' ? ', neste aparelho' : '');
+}
+
+async function buscarPaletesServidor(ops, timeoutMs=6000){
+  ops=[...new Set(ops.map(String).filter(Boolean))];
+  if(!ops.length) return false;
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(), timeoutMs);
+  try{
+    const resp=await fetch(PALETES_API_URL+'?op='+encodeURIComponent(ops.join(',')), {cache:'no-store', signal:ctrl.signal});
+    if(!resp.ok) throw new Error('HTTP '+resp.status);
+    const j=await resp.json();
+    const agora=Date.now();
+    ops.forEach(op=>{ palCache[op]={em:agora, paletes:(j.ops && j.ops[op]) || []}; });
+    gravarPalCache();
+    palStatus={ok:true, em:agora};
+    return true;
+  }catch(e){
+    palStatus={ok:false, em:Date.now()};
+    return false;
+  }finally{
+    clearTimeout(t);
+  }
+}
+// Consulta o servidor (só as OPs com consulta mais velha que idadeMaxMs; -1 =
+// sempre) e, quando volta, ajusta a sugestão de número e o aviso.
+async function atualizarPaletesServidor(ops, idadeMaxMs=10000){
+  const agora=Date.now();
+  const precisa=[...new Set(ops.map(String))].filter(op=>op && !palBuscando.has(op)
+    && (!palCache[op] || agora-(palCache[op].em||0) > idadeMaxMs));
+  if(!precisa.length) return;
+  precisa.forEach(op=>palBuscando.add(op));
+  atualizarInfoPaletes();
+  try{ await buscarPaletesServidor(precisa); }
+  finally{ precisa.forEach(op=>palBuscando.delete(op)); }
+  const o=ordemSelecionada();
+  if(o && !numPaleteManual) document.getElementById('numPalete').value=proximoLivre(o);
+  atualizarInfoPaletes();
+  atualizarPreview();
+  atualizarOfsPedido();
+}
+
+function atualizarInfoPaletes(){
+  const el=document.getElementById('infoPaletes'); if(!el) return;
+  const o=ordemSelecionada();
+  if(!o){ el.style.display='none'; return; }
+  const c=palCache[o.of];
+  if(!c && palBuscando.has(String(o.of))){
+    el.className='status-auto info';
+    el.innerHTML='⏳ Conferindo no servidor os paletes já registrados desta OP...';
+    el.style.display='block';
+    return;
+  }
+  const lista=paletesConhecidos(o);
+  const num=numChave(document.getElementById('numPalete').value);
+  const ocupado=num ? lista.find(p=>numChave(p.numPalete)===num) : null;
+  let html='', cls='info';
+  if(ocupado){
+    cls='err';
+    html+='⚠ <strong>O palete '+esc(numFmt2(num))+' já existe</strong> nesta OP ('+esc(descPalete(ocupado))+'). '
+        + (ocupado.expedido ? 'Ele já foi <strong>expedido</strong>: use outro número.'
+                            : 'Se registrar com esse número, o novo <strong>substitui</strong> o anterior.')
+        + '<br>';
+  }
+  if(lista.length){
+    const ult=lista.slice().sort((a,b)=>quandoMs(a)-quandoMs(b)).pop();
+    const total=lista.reduce((s,p)=>s+Number(p.chapas||0),0);
+    html+='Já registrados nesta OP: <strong>'+lista.map(p=>esc(numFmt2(p.numPalete))).join(', ')+'</strong>'
+        + ' ('+total.toLocaleString('pt-BR')+' chapas) · último '+esc(String(ult.data||'').slice(0,5))+' '+esc(ult.hora||'')
+        + ' (turno '+turnoEDataRegistro(ult).turno+') · próximo livre: <strong>'+numFmt2(proximoLivre(o))+'</strong>';
+  }else{
+    html+='Nenhum palete desta OP registrado ainda — começa no 01.';
+  }
+  if(palStatus.ok===false && palStatus.em && (!c || palStatus.em>c.em)){
+    if(cls==='info') cls='err';
+    html+='<br>⚠ Sem conexão com o servidor: '+(c
+      ? 'numeração da última consulta ('+new Date(c.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+') + este aparelho.'
+      : 'numeração conferida só com este aparelho.');
+  }
+  el.className='status-auto '+cls;
+  el.innerHTML=html;
+  el.style.display='block';
+}
+
+function sugerirProximoPalete(){
+  const o=ordemSelecionada(); if(!o) return;
+  document.getElementById('numPalete').value=proximoLivre(o);
+  numPaleteManual=false;
+  atualizarInfoPaletes();
+  atualizarPaletesServidor([o.of]);
+}
+
+// ── AVISO: NÚMERO JÁ USADO ──
+let modalPalCtx=null;
+function abrirModalPalete(imprimir, o, numTxt, anterior){
+  const prox=numFmt2(proximoLivre(o));
+  modalPalCtx={imprimir, prox};
+  document.getElementById('modalPaleteTitulo').textContent='⚠ O palete '+numTxt+' já existe na OP '+o.of;
+  let txt='Já foi registrado: <strong>'+esc(descPalete(anterior))+'</strong>.';
+  const bSub=document.getElementById('modalPaleteSubst');
+  if(anterior.expedido){
+    txt+='<br><br>Esse palete <strong>já foi expedido</strong> e não pode ser substituído. Use o próximo número livre.';
+    bSub.style.display='none';
+  }else{
+    txt+='<br><br>Se a etiqueta anterior foi pro lixo (erro), <strong>substitua</strong>: o anterior é apagado e fica só este.'
+       + '<br>Se é um palete novo, registre com o próximo número livre.';
+    bSub.style.display='block';
+    bSub.textContent='Substituir o palete '+numTxt+' anterior';
+  }
+  document.getElementById('modalPaleteTexto').innerHTML=txt;
+  document.getElementById('modalPaleteProx').textContent='Registrar como palete '+prox;
+  document.getElementById('modalPalete').style.display='flex';
+}
+function fecharModalPalete(){
+  document.getElementById('modalPalete').style.display='none';
+  const ctx=modalPalCtx; modalPalCtx=null;
+  return ctx;
+}
+function modalPaleteSubstituir(){
+  const ctx=fecharModalPalete(); if(!ctx) return;
+  registrarPalete(ctx.imprimir, 'substituir');
+}
+function modalPaleteProximo(){
+  const ctx=fecharModalPalete(); if(!ctx) return;
+  document.getElementById('numPalete').value=parseInt(ctx.prox,10);
+  numPaleteManual=false;
+  registrarPalete(ctx.imprimir);
+}
+
+document.getElementById('numPalete').addEventListener('input', ()=>{ numPaleteManual=true; atualizarInfoPaletes(); });
+// Digitar as chapas é o último passo antes de registrar: confere de novo no
+// servidor se a consulta já tem uns segundos (outro aparelho pode ter registrado).
+let qtdeTimer=null;
+document.getElementById('qtdePalete').addEventListener('input', ()=>{
+  clearTimeout(qtdeTimer);
+  qtdeTimer=setTimeout(()=>{ const o=ordemSelecionada(); if(o) atualizarPaletesServidor([o.of], 15000); }, 600);
+});
+setInterval(()=>{
+  const o=ordemSelecionada();
+  if(o && document.visibilityState==='visible') atualizarPaletesServidor([o.of], 45000);
+}, 60000);
+document.addEventListener('visibilitychange', ()=>{
+  const o=ordemSelecionada();
+  if(o && document.visibilityState==='visible') atualizarPaletesServidor([o.of], 5000);
+});
 
 // ── FOTOS ──────────────────────────────────────────────────────
 let streamAtual = null;
@@ -994,7 +1233,8 @@ async function postarPalete(payload, timeoutMs = 15000){
 function chavePendente(p){
   // Inclui hora e chapas: sem isso, o palete refeito com o mesmo número no
   // mesmo dia era tomado como "já está na fila" e nunca era enviado.
-  return [p.of, p.oc, p.numPalete, p.data, p.hora, p.chapas].join('|');
+  // "acao" separa o pedido de apagar (Remover no Histórico) do registro do mesmo palete.
+  return [p.acao || '', p.of, p.oc, p.numPalete, p.data, p.hora, p.chapas].join('|');
 }
 function lerPendentes(){
   try{ return JSON.parse(localStorage.getItem('pendentes_n8n')||'[]'); }catch{ return []; }
@@ -1108,37 +1348,26 @@ function calcularPesoKg(papelao, medida, chapas, gramaturaManual){
 }
 
 // ── REGISTRAR PALETE ───────────────────────────────────────────
-function registrarPalete(imprimirEtiqueta=false){
+function registrarPalete(imprimirEtiqueta=false, decisao=null){
   const i=document.getElementById('selOf').value;
   const o=ordens[i];
   if(!o){mostrarMsg('Selecione uma OP válida.',false);return;}
   const numPalete=document.getElementById('numPalete').value;
   const chapas=document.getElementById('qtdePalete').value;
   if(!numPalete||!chapas){mostrarMsg('Preencha o nº do palete e a quantidade de chapas.',false);return;}
+  if(!(parseInt(numPalete)>0)){mostrarMsg('Nº do palete inválido.',false);return;}
 
-  // Palete nunca deveria repetir número dentro do MESMO pedido (OP + OC --
-  // uma OP pode ter mais de um OC dentro dela, e cada OC numera os paletes
-  // dele do 01 em diante, então "Palete 01" pode legitimamente repetir
-  // entre OCs diferentes da mesma OP; só é suspeito se repetir dentro do
-  // MESMO OC). Confere só o que já está salvo NESTE aparelho (checagem
-  // local, instantânea, não atrasa a impressão).
+  // Um número = um palete por OP + OC + medida (uma OP pode ter mais de um OC
+  // e cada OC numera os paletes dele do 01 em diante). Confere com o que o
+  // servidor já tem (todos os aparelhos e turnos, consulta feita ao escolher a
+  // OP/digitar as chapas -- não atrasa a impressão) + o que está neste aparelho.
+  // Número já usado -> o operador escolhe: SUBSTITUIR o anterior (etiqueta
+  // errada foi pro lixo) ou registrar com o próximo número livre.
   const numPaleteFmt = String(parseInt(numPalete)).padStart(2,'0');
-  const duplicado = getRegistros().filter(r => r.of === o.of && (r.oc || '') === (o.oc || '') && r.numPalete === numPaleteFmt).pop();
-  // Se o operador confirmar, este palete SUBSTITUI o anterior (errou o
-  // preenchimento, imprimiu e refez a etiqueta com o mesmo número): o antigo
-  // sai do histórico do aparelho, da fila de envio e, via campo "substitui",
-  // do histórico do servidor -- pra não contar o palete em dobro.
-  let substitui = null;
-  if (duplicado) {
-    const continuar = confirm(
-      `⚠ A OP ${o.of}${o.oc ? ' (OC ' + o.oc + ')' : ''} já tem um Palete ${numPaleteFmt} registrado ` +
-      `(${duplicado.chapas} chapas, às ${duplicado.hora}).\n\n` +
-      `OK = este novo palete SUBSTITUI o anterior (o anterior é apagado dos registros, não fica duplicado).\n` +
-      `Cancelar = volta pra corrigir o número do palete.`
-    );
-    if (!continuar) { document.getElementById('numPalete').focus(); return; }
-    substitui = {data: duplicado.data, hora: duplicado.hora, chapas: duplicado.chapas};
-  }
+  const anterior = paletesConhecidos(o).find(p => numChave(p.numPalete) === numChave(numPaleteFmt));
+  if (anterior && decisao !== 'substituir') { abrirModalPalete(imprimirEtiqueta, o, numPaleteFmt, anterior); return; }
+  if (anterior && anterior.expedido) { abrirModalPalete(imprimirEtiqueta, o, numPaleteFmt, anterior); return; }
+  const substitui = anterior ? {data: anterior.data, hora: anterior.hora, chapas: anterior.chapas} : null;
 
   const registro={
     data: hoje(),
@@ -1160,18 +1389,21 @@ function registrarPalete(imprimirEtiqueta=false){
     resultado: document.getElementById('resultado').value,
     observacoes: document.getElementById('observacoes').value.trim(),
     fotos: fotosAtuais.map(f=>({name:f.name,b64:f.b64})),
+    regraPalete: REGRA_PALETE,
   };
 
   let regs=getRegistros();
   if (substitui) {
     registro.substitui = substitui;
-    const velho = duplicado;
-    // Tira o palete errado do histórico local (mesma identidade exata) e da
-    // fila de envio, caso ainda não tenha chegado no servidor.
-    regs = regs.filter(r => !(r.of === velho.of && (r.oc||'') === (velho.oc||'') && r.numPalete === velho.numPalete
-                              && r.data === velho.data && r.hora === velho.hora && r.chapas === velho.chapas));
-    mutarPendentes(lista => lista.filter(p => !(p.of === velho.of && (p.oc||'') === (velho.oc||'') && p.numPalete === velho.numPalete
-                              && p.data === velho.data && p.hora === velho.hora && p.chapas === velho.chapas)));
+    // O anterior com esse número sai do histórico deste aparelho e da fila de
+    // envio (se ainda não chegou no servidor). No servidor ele vai pra lixeira.
+    regs = regs.filter(r => !mesmoPaleteReg(r, registro));
+    mutarPendentes(lista => lista.filter(p => p.acao || !mesmoPaleteReg(p, registro)));
+    const c = palCache[o.of];
+    if (c && Array.isArray(c.paletes)) {
+      c.paletes = c.paletes.filter(p => !mesmoPaleteReg({...p, of:o.of}, registro));
+      gravarPalCache();
+    }
   }
   regs.push(registro);
   salvarRegistros(regs);
@@ -1186,7 +1418,11 @@ if(imprimirEtiqueta){
 
 try { enviarParaN8n(registro); } catch(e) { /* nunca interrompe o registro/impressao */ }
 
-  document.getElementById('numPalete').value=parseInt(numPalete)+1;
+  document.getElementById('numPalete').value=proximoLivre(o);
+  numPaleteManual=false;
+  atualizarInfoPaletes();
+  // Confere de novo depois que o servidor processar (outros aparelhos também).
+  setTimeout(()=>atualizarPaletesServidor([o.of], -1), 6000);
   document.getElementById('qtdePalete').value='';
   document.getElementById('gramatura').value='';
   document.getElementById('coluna').value='';
@@ -2223,10 +2459,28 @@ function renderHistorico(){
 }
 
 function deletarRegistro(idx){
-  if(!confirm('Remover este registro?')) return;
   const regs=getRegistros();
+  const r=regs[idx];
+  if(!r) return;
+  if(!confirm('Remover o palete #'+r.numPalete+' da OP '+r.of+' ('+r.chapas+' chapas, '+r.hora+')?\n\n'
+      + 'Ele sai deste aparelho e também do servidor/estoque (fica guardado na lixeira do servidor).')) return;
   regs.splice(idx,1);
   salvarRegistros(regs);
+  // Antes o "Remover" apagava só do celular e o palete continuava no servidor
+  // (e no estoque): o operador refazia a etiqueta e o palete ficava duplicado.
+  // Agora tira da fila o envio dele (se ainda não chegou) e manda o servidor
+  // apagar -- pela mesma fila, então sem internet ele vai quando voltar.
+  mutarPendentes(lista => lista.filter(p => p.acao || !mesmoRegistroReg(p, r)));
+  const pedido = {acao:'remover', regraPalete:REGRA_PALETE, of:r.of, oc:r.oc||'', medida:r.medida||'', cliente:r.cliente||'',
+                  numPalete:r.numPalete, data:r.data, hora:r.hora, chapas:r.chapas};
+  try { guardarPendente(pedido); postarPalete(pedido).then(ok => { if (ok) removerPendente(pedido); }); } catch(e) {}
+  const c = palCache[r.of];
+  if (c && Array.isArray(c.paletes)) {
+    c.paletes = c.paletes.filter(p => !mesmoRegistroReg({...p, of:r.of}, r));
+    gravarPalCache();
+  }
+  if (ordemSelecionada() && !numPaleteManual) document.getElementById('numPalete').value = proximoLivre(ordemSelecionada());
+  atualizarInfoPaletes();
   renderHistorico();
   atualizarPreview();
   atualizarOfsPedido();
