@@ -5257,7 +5257,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-11T09:03:31"
+    },
+    {
+      "data": "11/12/2026",
+      "hora": "09:03",
+      "of": "263969",
+      "chave": "263969§0,670 X 1,560§FAVINCO EMBALAGENS",
+      "ofCentral": "1444",
+      "oc": "202",
+      "cliente": "FAVINCO EMBALAGENS",
+      "papelao": "P70D",
+      "medida": "0,670 X 1,560",
+      "qtdePedido": "500",
+      "referencia": "175x320x175",
+      "numPalete": "02",
+      "chapas": 180,
+      "gramatura": "",
+      "peso": 118.9,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-11T09:03:50"
     }
   ],
-  "atualizadoEm": "2026-12-11T09:03:34"
+  "atualizadoEm": "2026-12-11T09:03:53"
 }
