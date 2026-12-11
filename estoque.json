@@ -4157,7 +4157,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-11T15:58:46"
+    },
+    {
+      "data": "11/12/2026",
+      "hora": "15:59",
+      "of": "264027",
+      "chave": "264027§0,413 X 1,290§FAVINCO EMBALAGENS",
+      "ofCentral": "1462",
+      "oc": "230",
+      "cliente": "FAVINCO EMBALAGENS",
+      "papelao": "P60B",
+      "medida": "0,413 X 1,290",
+      "qtdePedido": "12000",
+      "referencia": "142x129x142",
+      "numPalete": "14",
+      "chapas": 760,
+      "gramatura": "",
+      "peso": 173.3,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-11T15:59:21"
     }
   ],
-  "atualizadoEm": "2026-12-11T15:58:49"
+  "atualizadoEm": "2026-12-11T15:59:24"
 }
