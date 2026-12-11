@@ -5631,7 +5631,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-11T13:41:48"
+    },
+    {
+      "data": "11/12/2026",
+      "hora": "13:49",
+      "of": "263896",
+      "chave": "263896§0,488 X 1,614§ABAPEL EMBALAGENS",
+      "ofCentral": "1432",
+      "oc": "8463",
+      "cliente": "ABAPEL EMBALAGENS",
+      "papelao": "P25C",
+      "medida": "0,488 X 1,614",
+      "qtdePedido": "2500",
+      "referencia": "164x160x164",
+      "numPalete": "04",
+      "chapas": 675,
+      "gramatura": "",
+      "peso": 175.45,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-11T13:49:37"
     }
   ],
-  "atualizadoEm": "2026-12-11T13:45:07"
+  "atualizadoEm": "2026-12-11T13:49:40"
 }
