@@ -4465,7 +4465,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-14T13:25:18"
+    },
+    {
+      "data": "14/12/2026",
+      "hora": "13:25",
+      "of": "264014",
+      "chave": "264014§1,050 X 2,537§PCBOX EMBALAGENS",
+      "ofCentral": "1433",
+      "oc": "2035",
+      "cliente": "PCBOX EMBALAGENS",
+      "papelao": "P50D",
+      "medida": "1,050 X 2,537",
+      "qtdePedido": "1000",
+      "referencia": "195x660x195",
+      "numPalete": "01",
+      "chapas": 160,
+      "gramatura": "",
+      "peso": 229.3,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-14T13:25:44"
     }
   ],
-  "atualizadoEm": "2026-12-14T13:25:21"
+  "atualizadoEm": "2026-12-14T13:25:50"
 }
