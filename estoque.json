@@ -4754,7 +4754,7 @@
     },
     {
       "data": "14/12/2026",
-      "hora": "16:30",
+      "hora": "16:31",
       "of": "264018",
       "chave": "264018§1,020 X 1,103§IPE EMBALAGENS",
       "ofCentral": "1433",
@@ -4765,15 +4765,15 @@
       "qtdePedido": "800",
       "referencia": "x",
       "numPalete": "01",
-      "chapas": 360,
+      "chapas": 380,
       "gramatura": "",
-      "peso": 129.61,
+      "peso": 136.81,
       "coluna": "",
       "resultado": "OK",
       "observacoes": "",
       "fotos": 0,
-      "recebidoEm": "2026-12-14T16:30:53"
+      "recebidoEm": "2026-12-14T16:31:26"
     }
   ],
-  "atualizadoEm": "2026-12-14T16:30:58"
+  "atualizadoEm": "2026-12-14T16:31:31"
 }
