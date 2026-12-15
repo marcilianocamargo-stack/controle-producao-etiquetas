@@ -4861,7 +4861,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-15T17:44:38"
+    },
+    {
+      "data": "15/12/2026",
+      "hora": "18:17",
+      "of": "264091",
+      "chave": "264091§1,310 X 1,990§STAR VALE CARTONAGEM",
+      "ofCentral": "1474",
+      "oc": "1720",
+      "cliente": "STAR VALE CARTONAGEM",
+      "papelao": "P70C",
+      "medida": "1,310 X 1,990",
+      "qtdePedido": "4000",
+      "referencia": "175x960x175",
+      "numPalete": "14",
+      "chapas": 125,
+      "gramatura": "",
+      "peso": 153.16,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-15T18:17:10"
     }
   ],
-  "atualizadoEm": "2026-12-15T18:15:08"
+  "atualizadoEm": "2026-12-15T18:17:12"
 }
