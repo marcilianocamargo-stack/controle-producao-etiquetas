@@ -4949,7 +4949,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-15T19:20:29"
+    },
+    {
+      "data": "15/12/2026",
+      "hora": "19:30",
+      "of": "264093",
+      "chave": "264093§1,265 X 1,770§STAR VALE CARTONAGEM",
+      "ofCentral": "1474",
+      "oc": "1720",
+      "cliente": "STAR VALE CARTONAGEM",
+      "papelao": "P60C",
+      "medida": "1,265 X 1,770",
+      "qtdePedido": "1200",
+      "referencia": "190x885x190",
+      "numPalete": "04",
+      "chapas": 285,
+      "gramatura": "",
+      "peso": 280.78,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-15T19:30:04"
     }
   ],
-  "atualizadoEm": "2026-12-15T19:25:07"
+  "atualizadoEm": "2026-12-15T19:30:09"
 }
