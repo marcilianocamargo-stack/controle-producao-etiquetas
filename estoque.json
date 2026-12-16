@@ -5961,7 +5961,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-16T10:28:44"
+    },
+    {
+      "data": "16/12/2026",
+      "hora": "10:32",
+      "of": "264109",
+      "chave": "264109§1,100 X 1,040§J FER",
+      "ofCentral": "1479",
+      "oc": "1612WR",
+      "cliente": "J FER",
+      "papelao": "P25B",
+      "medida": "1,100 X 1,040",
+      "qtdePedido": "400",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 420,
+      "gramatura": "",
+      "peso": 153.75,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-16T10:32:13"
     }
   ],
-  "atualizadoEm": "2026-12-16T10:30:07"
+  "atualizadoEm": "2026-12-16T10:32:16"
 }
