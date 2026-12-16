@@ -6335,7 +6335,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-16T14:01:03"
+    },
+    {
+      "data": "16/12/2026",
+      "hora": "14:11",
+      "of": "264108",
+      "chave": "264108§0,560 X 0,910§TOLECAIXAS",
+      "ofCentral": "1478",
+      "oc": "151226",
+      "cliente": "TOLECAIXAS",
+      "papelao": "P40B",
+      "medida": "0,560 X 0,910",
+      "qtdePedido": "4422",
+      "referencia": "x",
+      "numPalete": "04",
+      "chapas": 765,
+      "gramatura": "",
+      "peso": 138.39,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-16T14:11:57"
     }
   ],
-  "atualizadoEm": "2026-12-16T14:10:07"
+  "atualizadoEm": "2026-12-16T14:12:26"
 }
