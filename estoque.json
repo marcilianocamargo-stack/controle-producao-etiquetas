@@ -4685,7 +4685,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-16T17:48:54"
+    },
+    {
+      "data": "16/12/2026",
+      "hora": "18:04",
+      "of": "264059",
+      "chave": "264059§0,404 X 1,390§CARPEL",
+      "ofCentral": "1471",
+      "oc": "9",
+      "cliente": "CARPEL",
+      "papelao": "P25B",
+      "medida": "0,404 X 1,390",
+      "qtdePedido": "1000",
+      "referencia": "127x150x127",
+      "numPalete": "01",
+      "chapas": 1105,
+      "gramatura": "",
+      "peso": 198.57,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-16T18:04:33"
     }
   ],
-  "atualizadoEm": "2026-12-16T18:00:11"
+  "atualizadoEm": "2026-12-16T18:04:35"
 }
