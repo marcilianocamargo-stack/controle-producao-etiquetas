@@ -5807,7 +5807,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-16T01:37:19"
+    },
+    {
+      "data": "16/12/2026",
+      "hora": "09:21",
+      "of": "264095",
+      "chave": "264095§1,110 X 1,615§STAR VALE CARTONAGEM",
+      "ofCentral": "1474",
+      "oc": "1720",
+      "cliente": "STAR VALE CARTONAGEM",
+      "papelao": "P45B",
+      "medida": "1,110 X 1,615",
+      "qtdePedido": "1000",
+      "referencia": "70x970x70",
+      "numPalete": "01",
+      "chapas": 335,
+      "gramatura": "",
+      "peso": 219.2,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-16T09:21:17"
     }
   ],
-  "atualizadoEm": "2026-12-16T09:20:08"
+  "atualizadoEm": "2026-12-16T09:21:22"
 }
