@@ -5719,7 +5719,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-16T00:56:16"
+    },
+    {
+      "data": "16/12/2026",
+      "hora": "01:03",
+      "of": "263963",
+      "chave": "263963§0,410 X 0,590§CARTOMIL EMBALAGENS",
+      "ofCentral": "1439",
+      "oc": "011226",
+      "cliente": "CARTOMIL EMBALAGENS",
+      "papelao": "P25B",
+      "medida": "0,410 X 0,590",
+      "qtdePedido": "4000",
+      "referencia": "x",
+      "numPalete": "02",
+      "chapas": 1555,
+      "gramatura": "",
+      "peso": 120.37,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-16T01:03:06"
     }
   ],
-  "atualizadoEm": "2026-12-16T01:00:08"
+  "atualizadoEm": "2026-12-16T01:03:09"
 }
