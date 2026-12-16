@@ -5653,7 +5653,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-16T00:07:38"
+    },
+    {
+      "data": "16/12/2026",
+      "hora": "00:13",
+      "of": "264092",
+      "chave": "264092§0,810 X 1,020§STAR VALE CARTONAGEM",
+      "ofCentral": "1474",
+      "oc": "1720",
+      "cliente": "STAR VALE CARTONAGEM",
+      "papelao": "P55D",
+      "medida": "0,810 X 1,020",
+      "qtdePedido": "4500",
+      "referencia": "155x100x300x100x155",
+      "numPalete": "26",
+      "chapas": 155,
+      "gramatura": "",
+      "peso": 72.74,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-16T00:13:29"
     }
   ],
-  "atualizadoEm": "2026-12-16T00:10:07"
+  "atualizadoEm": "2026-12-16T00:13:31"
 }
