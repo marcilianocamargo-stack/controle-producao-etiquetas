@@ -5081,7 +5081,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-17T11:12:35"
+    },
+    {
+      "data": "17/12/2026",
+      "hora": "11:18",
+      "of": "263848",
+      "chave": "263848§0,570 X 0,900§RR STELLA",
+      "ofCentral": "1427",
+      "oc": "1161",
+      "cliente": "RR STELLA",
+      "papelao": "PW40BSIZE",
+      "medida": "0,570 X 0,900",
+      "qtdePedido": "5000",
+      "referencia": "x",
+      "numPalete": "07",
+      "chapas": 550,
+      "gramatura": "",
+      "peso": 102.98,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-17T11:18:25"
     }
   ],
-  "atualizadoEm": "2026-12-17T11:15:09"
+  "atualizadoEm": "2026-12-17T11:18:28"
 }
