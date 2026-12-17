@@ -5301,7 +5301,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-17T14:28:14"
+    },
+    {
+      "data": "17/12/2026",
+      "hora": "14:53",
+      "of": "264115",
+      "chave": "264115§0,420 X 0,820§VÔ CHICO",
+      "ofCentral": "1482",
+      "oc": "1712WR",
+      "cliente": "VÔ CHICO",
+      "papelao": "P25B",
+      "medida": "0,420 X 0,820",
+      "qtdePedido": "1000",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 500,
+      "gramatura": "",
+      "peso": 55.1,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-17T14:53:36"
     }
   ],
-  "atualizadoEm": "2026-12-17T14:50:08"
+  "atualizadoEm": "2026-12-17T14:53:39"
 }
