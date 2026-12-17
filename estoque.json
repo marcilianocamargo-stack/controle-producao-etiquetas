@@ -5389,7 +5389,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-17T15:39:25"
+    },
+    {
+      "data": "17/12/2026",
+      "hora": "15:47",
+      "of": "263813",
+      "chave": "263813§0,724 X 1,569§HARMONY EMBALAGENS",
+      "ofCentral": "1424",
+      "oc": "271126",
+      "cliente": "HARMONY EMBALAGENS",
+      "papelao": "P25C KRAFT",
+      "medida": "0,724 X 1,569",
+      "qtdePedido": "200",
+      "referencia": "193x338x193",
+      "numPalete": "01",
+      "chapas": 200,
+      "gramatura": "",
+      "peso": 74.97,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-17T15:47:18"
     }
   ],
-  "atualizadoEm": "2026-12-17T15:45:08"
+  "atualizadoEm": "2026-12-17T15:47:21"
 }
