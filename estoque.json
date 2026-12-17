@@ -5499,7 +5499,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-17T16:42:45"
+    },
+    {
+      "data": "17/12/2026",
+      "hora": "17:16",
+      "of": "264056",
+      "chave": "264056§0,528 X 2,140§CARPEL",
+      "ofCentral": "1471",
+      "oc": "9",
+      "cliente": "CARPEL",
+      "papelao": "P40B",
+      "medida": "0,528 X 2,140",
+      "qtdePedido": "1000",
+      "referencia": "189x150x189",
+      "numPalete": "01",
+      "chapas": 500,
+      "gramatura": "",
+      "peso": 200.56,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-17T17:16:17"
     }
   ],
-  "atualizadoEm": "2026-12-17T17:15:07"
+  "atualizadoEm": "2026-12-17T17:16:23"
 }
