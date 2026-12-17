@@ -1332,12 +1332,26 @@ const GRAMATURA_TABELA = {
   'P50D': 538, 'PW50D': 538, 'P55D': 568, 'P70D': 632, 'P80D': 662,
 };
 
+// O nome do papel chega da planilha de programação escrito de jeitos diferentes
+// ("PW50BSIZE", "PW50B SIZE", "PW50-B SZ"...). Compara sem espaço/hífen e com
+// SIZE = SZ, senão o palete ia sem peso e não contava no Telão (17/12/2026).
+function chavePapel(p){
+  return String(p||'').toUpperCase().replace(/[\s\-]+/g,'').replace(/SIZE/g,'SZ');
+}
+const GRAMATURA_NORMAL = Object.fromEntries(
+  Object.entries(GRAMATURA_TABELA).map(([k,v]) => [chavePapel(k), v])
+);
+function gramaturaDoPapel(papelao){
+  const exato = GRAMATURA_TABELA[String(papelao||'').trim().toUpperCase()];
+  return exato || GRAMATURA_NORMAL[chavePapel(papelao)] || null;
+}
+
 // peso(kg) = largura(m) x comprimento(m) x qtde de chapas x gramatura(g/m²) / 1000
 // Se o operador digitou gramatura manualmente no formulário, ela tem prioridade
 // sobre a tabela (pode refletir um lote com gramatura diferente da especificação padrão).
 function calcularPesoKg(papelao, medida, chapas, gramaturaManual){
   const gramManual = parseFloat(String(gramaturaManual||'').replace(',','.'));
-  const gram = (gramManual > 0) ? gramManual : GRAMATURA_TABELA[String(papelao||'').trim().toUpperCase()];
+  const gram = (gramManual > 0) ? gramManual : gramaturaDoPapel(papelao);
   if(!gram) return null;
   const nums = String(medida||'').match(/\d+[.,]?\d*/g);
   if(!nums || nums.length < 2) return null;
