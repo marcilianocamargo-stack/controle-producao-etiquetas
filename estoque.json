@@ -5565,7 +5565,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-17T00:29:50"
+    },
+    {
+      "data": "17/12/2026",
+      "hora": "00:36",
+      "of": "263851",
+      "chave": "263851§0,670 X 1,000§RR STELLA",
+      "ofCentral": "1427",
+      "oc": "1161",
+      "cliente": "RR STELLA",
+      "papelao": "PW50BSIZE",
+      "medida": "0,670 X 1,000",
+      "qtdePedido": "10000",
+      "referencia": "x",
+      "numPalete": "02",
+      "chapas": 775,
+      "gramatura": "",
+      "peso": null,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-17T00:36:04"
     }
   ],
-  "atualizadoEm": "2026-12-17T00:35:07"
+  "atualizadoEm": "2026-12-17T00:36:10"
 }
