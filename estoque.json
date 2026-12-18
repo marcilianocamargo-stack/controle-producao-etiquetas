@@ -7039,7 +7039,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-18T19:46:54"
+    },
+    {
+      "data": "18/12/2026",
+      "hora": "19:50",
+      "of": "264153",
+      "chave": "264153§0,890 X 1,090§STAR VALE CARTONAGEM",
+      "ofCentral": "1490",
+      "oc": "1812WR",
+      "cliente": "STAR VALE CARTONAGEM",
+      "papelao": "P55B",
+      "medida": "0,890 X 1,090",
+      "qtdePedido": "1200",
+      "referencia": "100x690x100",
+      "numPalete": "01",
+      "chapas": 385,
+      "gramatura": "",
+      "peso": 149.4,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-18T19:50:43"
     }
   ],
-  "atualizadoEm": "2026-12-18T19:50:07"
+  "atualizadoEm": "2026-12-18T19:50:47"
 }
