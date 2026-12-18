@@ -5917,7 +5917,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-18T11:17:14"
+    },
+    {
+      "data": "18/12/2026",
+      "hora": "11:24",
+      "of": "264121",
+      "chave": "264121§1,113 X 2,410§FAVINCO EMBALAGENS",
+      "ofCentral": "1483",
+      "oc": "279",
+      "cliente": "FAVINCO EMBALAGENS",
+      "papelao": "P55D",
+      "medida": "1,113 X 2,410",
+      "qtdePedido": "300",
+      "referencia": "295x523x295",
+      "numPalete": "02",
+      "chapas": 160,
+      "gramatura": "",
+      "peso": 243.77,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-18T11:24:18"
     }
   ],
-  "atualizadoEm": "2026-12-18T11:20:08"
+  "atualizadoEm": "2026-12-18T11:24:21"
 }
