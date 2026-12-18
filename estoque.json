@@ -6071,7 +6071,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-18T13:27:00"
+    },
+    {
+      "data": "18/12/2026",
+      "hora": "13:32",
+      "of": "264076",
+      "chave": "264076§0,350 X 0,700§TRF PARAGUAY",
+      "ofCentral": "1472",
+      "oc": "PARAGUAY",
+      "cliente": "TRF PARAGUAY",
+      "papelao": "P50B",
+      "medida": "0,350 X 0,700",
+      "qtdePedido": "3000",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 1520,
+      "gramatura": "",
+      "peso": 144.49,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-18T13:32:05"
     }
   ],
-  "atualizadoEm": "2026-12-18T13:30:08"
+  "atualizadoEm": "2026-12-18T13:32:09"
 }
