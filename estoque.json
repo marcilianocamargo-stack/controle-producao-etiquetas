@@ -6448,7 +6448,7 @@
     },
     {
       "data": "18/12/2026",
-      "hora": "15:45",
+      "hora": "15:46",
       "of": "264065",
       "chave": "264065§0,520 X 1,040§TRF FOZ",
       "ofCentral": "1472",
@@ -6459,15 +6459,15 @@
       "qtdePedido": "8000",
       "referencia": "x",
       "numPalete": "11",
-      "chapas": 625,
+      "chapas": 600,
       "gramatura": "",
-      "peso": 135.2,
+      "peso": 129.79,
       "coluna": "",
       "resultado": "OK",
       "observacoes": "",
       "fotos": 0,
-      "recebidoEm": "2026-12-18T15:45:11"
+      "recebidoEm": "2026-12-18T15:46:05"
     }
   ],
-  "atualizadoEm": "2026-12-18T15:45:14"
+  "atualizadoEm": "2026-12-18T15:46:11"
 }
