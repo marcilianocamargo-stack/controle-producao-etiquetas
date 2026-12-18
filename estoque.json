@@ -7149,7 +7149,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-18T20:41:46"
+    },
+    {
+      "data": "18/12/2026",
+      "hora": "20:46",
+      "of": "264157",
+      "chave": "264157§0,854 X 0,650§FAVINCO EMBALAGENS",
+      "ofCentral": "1469",
+      "oc": "283",
+      "cliente": "FAVINCO EMBALAGENS",
+      "papelao": "P25B",
+      "medida": "0,854 X 0,650",
+      "qtdePedido": "300",
+      "referencia": "145x564x145",
+      "numPalete": "01",
+      "chapas": 305,
+      "gramatura": "",
+      "peso": 54.18,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-18T20:46:26"
     }
   ],
-  "atualizadoEm": "2026-12-18T20:45:07"
+  "atualizadoEm": "2026-12-18T20:46:31"
 }
