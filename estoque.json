@@ -6181,7 +6181,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-18T13:59:57"
+    },
+    {
+      "data": "18/12/2026",
+      "hora": "14:19",
+      "of": "264141",
+      "chave": "264141§1,100 X 3,000§PCBOX EMBALAGENS",
+      "ofCentral": "1487",
+      "oc": "2046",
+      "cliente": "PCBOX EMBALAGENS",
+      "papelao": "P25B",
+      "medida": "1,100 X 3,000",
+      "qtdePedido": "800",
+      "referencia": "x",
+      "numPalete": "01",
+      "chapas": 400,
+      "gramatura": "",
+      "peso": 422.4,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-18T14:19:15"
     }
   ],
-  "atualizadoEm": "2026-12-18T14:15:08"
+  "atualizadoEm": "2026-12-18T14:19:18"
 }
