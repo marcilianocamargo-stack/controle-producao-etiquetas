@@ -10,17 +10,17 @@
     "paletes": 34
   },
   "turnoNoiteFechado": {
-    "data": "16/12/2026",
-    "peso": 8192.54,
-    "chapas": 38205,
-    "paletes": 52
-  },
-  "turnoAtual": {
-    "tipo": "noite",
     "data": "17/12/2026",
     "peso": 773.99,
     "chapas": 7835,
     "paletes": 6
   },
-  "atualizadoEm": "2026-12-18T05:55:04"
+  "turnoAtual": {
+    "tipo": "dia",
+    "data": "18/12/2026",
+    "peso": 0.0,
+    "chapas": 0,
+    "paletes": 0
+  },
+  "atualizadoEm": "2026-12-18T06:00:04"
 }
