@@ -6005,7 +6005,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-18T12:07:15"
+    },
+    {
+      "data": "18/12/2026",
+      "hora": "12:08",
+      "of": "264068",
+      "chave": "264068§0,350 X 0,700§TRF FOZ",
+      "ofCentral": "1472",
+      "oc": "FOZ",
+      "cliente": "TRF FOZ",
+      "papelao": "P50B",
+      "medida": "0,350 X 0,700",
+      "qtdePedido": "3000",
+      "referencia": "x",
+      "numPalete": "02",
+      "chapas": 1500,
+      "gramatura": "",
+      "peso": 142.59,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-18T12:08:10"
     }
   ],
-  "atualizadoEm": "2026-12-18T12:07:18"
+  "atualizadoEm": "2026-12-18T12:08:13"
 }
