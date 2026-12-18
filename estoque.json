@@ -7105,7 +7105,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-18T20:16:47"
+    },
+    {
+      "data": "18/12/2026",
+      "hora": "20:40",
+      "of": "264120",
+      "chave": "264120§0,460 X 1,260§FAVINCO EMBALAGENS",
+      "ofCentral": "1483",
+      "oc": "279",
+      "cliente": "FAVINCO EMBALAGENS",
+      "papelao": "P55D",
+      "medida": "0,460 X 1,260",
+      "qtdePedido": "500",
+      "referencia": "150x160x150",
+      "numPalete": "01",
+      "chapas": 360,
+      "gramatura": "",
+      "peso": 118.52,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-18T20:40:17"
     }
   ],
-  "atualizadoEm": "2026-12-18T20:40:08"
+  "atualizadoEm": "2026-12-18T20:40:20"
 }
