@@ -6250,28 +6250,6 @@
     },
     {
       "data": "18/12/2026",
-      "hora": "14:44",
-      "of": "264065",
-      "chave": "264065§0,520 X 1,040§TRF FOZ",
-      "ofCentral": "1472",
-      "oc": "FOZ",
-      "cliente": "TRF FOZ",
-      "papelao": "P55B",
-      "medida": "0,520 X 1,040",
-      "qtdePedido": "8000",
-      "referencia": "x",
-      "numPalete": "02",
-      "chapas": 760,
-      "gramatura": "",
-      "peso": 164.4,
-      "coluna": "",
-      "resultado": "OK",
-      "observacoes": "",
-      "fotos": 0,
-      "recebidoEm": "2026-12-18T14:44:30"
-    },
-    {
-      "data": "18/12/2026",
       "hora": "14:45",
       "of": "264065",
       "chave": "264065§0,520 X 1,040§TRF FOZ",
@@ -6291,7 +6269,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-18T14:45:22"
+    },
+    {
+      "data": "18/12/2026",
+      "hora": "14:45",
+      "of": "264065",
+      "chave": "264065§0,520 X 1,040§TRF FOZ",
+      "ofCentral": "1472",
+      "oc": "FOZ",
+      "cliente": "TRF FOZ",
+      "papelao": "P55B",
+      "medida": "0,520 X 1,040",
+      "qtdePedido": "8000",
+      "referencia": "x",
+      "numPalete": "02",
+      "chapas": 760,
+      "gramatura": "",
+      "peso": 164.4,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-18T14:45:56"
     }
   ],
-  "atualizadoEm": "2026-12-18T14:45:24"
+  "atualizadoEm": "2026-12-18T14:46:03"
 }
