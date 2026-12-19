@@ -8403,7 +8403,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-19T08:38:16"
+    },
+    {
+      "data": "19/12/2026",
+      "hora": "08:42",
+      "of": "264139",
+      "chave": "264139§0,390 X 0,610§DR EMBALAGENS",
+      "ofCentral": "1486",
+      "oc": "141226",
+      "cliente": "DR EMBALAGENS",
+      "papelao": "P25B",
+      "medida": "0,390 X 0,610",
+      "qtdePedido": "3000",
+      "referencia": "x",
+      "numPalete": "02",
+      "chapas": 1570,
+      "gramatura": "",
+      "peso": 119.52,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-19T08:42:54"
     }
   ],
-  "atualizadoEm": "2026-12-19T08:40:07"
+  "atualizadoEm": "2026-12-19T08:42:57"
 }
