@@ -8249,7 +8249,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-19T04:51:04"
+    },
+    {
+      "data": "19/12/2026",
+      "hora": "04:51",
+      "of": "264071",
+      "chave": "264071§0,400 X 0,800§TRF CASCAVEL",
+      "ofCentral": "1472",
+      "oc": "CASCAVEL",
+      "cliente": "TRF CASCAVEL",
+      "papelao": "P50B",
+      "medida": "0,400 X 0,800",
+      "qtdePedido": "3000",
+      "referencia": "x",
+      "numPalete": "02",
+      "chapas": 1555,
+      "gramatura": "",
+      "peso": 193.07,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-19T04:51:38"
     }
   ],
-  "atualizadoEm": "2026-12-19T04:51:08"
+  "atualizadoEm": "2026-12-19T04:51:42"
 }
