@@ -7633,7 +7633,29 @@
       "observacoes": "",
       "fotos": 0,
       "recebidoEm": "2026-12-19T01:33:19"
+    },
+    {
+      "data": "19/12/2026",
+      "hora": "01:35",
+      "of": "264078",
+      "chave": "264078§0,294 X 0,979§HARMONY EMBALAGENS",
+      "ofCentral": "1473",
+      "oc": "081226",
+      "cliente": "HARMONY EMBALAGENS",
+      "papelao": "P50D",
+      "medida": "0,294 X 0,979",
+      "qtdePedido": "20000",
+      "referencia": "80x134x80",
+      "numPalete": "06",
+      "chapas": 765,
+      "gramatura": "",
+      "peso": 118.46,
+      "coluna": "",
+      "resultado": "OK",
+      "observacoes": "",
+      "fotos": 0,
+      "recebidoEm": "2026-12-19T01:35:24"
     }
   ],
-  "atualizadoEm": "2026-12-19T01:35:07"
+  "atualizadoEm": "2026-12-19T01:35:27"
 }
